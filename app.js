@@ -16,12 +16,9 @@
   // НАСТРОЙКИ САЙТА — замените на свои значения перед публикацией.
   // ============================================================
   // Адрес сервера Trackify (HTTPS), без завершающего слэша.
-  // TODO: после деплоя сервера замените на реальный адрес (например,
-  // https://trackify.ваш-домен.ru) и закоммитьте изменение.
-  const API_BASE = "https://trackify.example.com";
+  const API_BASE = "https://prost-server.tail511296.ts.net";
   // Username бота (резервное значение, если сервер недоступен и нет кэша).
-  // TODO: укажите реальный username вашего бота из BotFather.
-  const BOT_USERNAME_FALLBACK = "TrackifyBot";
+  const BOT_USERNAME_FALLBACK = "";
   // ============================================================
 
   const FETCH_TIMEOUT_MS = 8000;
