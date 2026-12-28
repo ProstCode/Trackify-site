@@ -25,9 +25,9 @@
   const RETRY_INTERVAL_MS = 30000;
   const PAGE_SIZE = 50;
 
-  // Даты розыгрыша (UTC+6): старт 28.12.2026 23:00, финиш 29.12.2026 22:00.
-  const GIVEAWAY_START = new Date("2026-12-28T23:00:00+06:00").getTime();
-  const GIVEAWAY_END = new Date("2026-12-29T22:00:00+06:00").getTime();
+  // Даты розыгрыша (UTC+6): старт 29.12.2026 04:00, финиш 30.12.2026 22:00.
+  const GIVEAWAY_START = new Date("2026-12-29T04:00:00+06:00").getTime();
+  const GIVEAWAY_END = new Date("2026-12-30T22:00:00+06:00").getTime();
 
   const LS = {
     CONFIG: "trackify.config",
