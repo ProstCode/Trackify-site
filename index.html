@@ -3,94 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Розыгрыш Beta Message Zone — регистрация участников через Trackify">
-  <title>Розыгрыш — Trackify</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Trackify — розыгрыш Beta Message Zone: проверка условий и регистрация участников.">
+  <title>TRACKIFY — Розыгрыш Beta Message Zone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="hero">
-      <div class="hero-brand">TRACKIFY</div>
-      <h1 class="hero-title" id="giveawayTitle">Розыгрыш</h1>
-      <p class="hero-sub">Telegram Community Tracker · регистрация участников розыгрыша</p>
-      <div class="hero-stats">
-        <div class="stat">
-          <span class="stat-number" id="statsCount">—</span>
-          <span class="stat-label">зарегистрировано участников</span>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar reveal">
+    <a class="brand" href="#" aria-label="Trackify">
+      <span class="brand-mark">T</span>
+      <span>TRACKIFY<span class="brand-dot">.</span></span>
+    </a>
+    <div class="topbar-right">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span class="live-label">BETA MESSAGE ZONE</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO + ТАЙМЕР ===== -->
+    <section class="hero">
+      <div class="eyebrow reveal"><span class="eyebrow-line"></span> РОЗЫГРЫШ BETA MESSAGE ZONE <span class="eyebrow-line"></span></div>
+      <h1 class="reveal" id="giveawayTitle">ТВОЙ ШАНС<br><span class="accent">ВЫИГРАТЬ.</span></h1>
+      <p class="hero-copy reveal">Выполни два простых условия, подтверди участие через Telegram и следи за своим статусом прямо здесь.</p>
+
+      <div class="timer-panel reveal">
+        <div class="timer-heading">
+          <span id="timerHeading">ДО ОКОНЧАНИЯ РОЗЫГРЫША</span>
+          <span class="timer-status" id="timerStatus">ОЖИДАНИЕ</span>
         </div>
-        <div class="stat">
-          <span class="stat-number" id="statsActive">—</span>
-          <span class="stat-label">подтверждено участия</span>
+        <div class="timer" id="countdown" aria-live="off">
+          <div class="time-unit"><strong id="days">00</strong><span>дней</span></div><i>:</i>
+          <div class="time-unit"><strong id="hours">00</strong><span>часов</span></div><i>:</i>
+          <div class="time-unit"><strong id="minutes">00</strong><span>минут</span></div><i>:</i>
+          <div class="time-unit"><strong id="seconds">00</strong><span>секунд</span></div>
+        </div>
+        <div class="timer-dates">
+          <span>СТАРТ · 28.12.2026 23:00</span>
+          <span>ФИНИШ · 29.12.2026 22:00 (UTC+6)</span>
         </div>
       </div>
-    </header>
+    </section>
 
-    <!-- Баннер недоступности сервера -->
+    <!-- ===== БАННЕРЫ ===== -->
     <div class="banner banner-warn" id="offlineBanner" hidden>
       Сервер проверки временно недоступен. Проверка участия сейчас не работает —
       вы можете сохранить заявку, она будет отправлена автоматически после восстановления связи.
       Заявка не считается подтверждённой регистрацией.
     </div>
-
-    <!-- Баннер сохранённой (неотправленной) заявки -->
     <div class="banner banner-info" id="pendingBanner" hidden>
       Ваша заявка сохранена в браузере и будет отправлена, как только появится связь с сервером.
       Регистрация подтвердится только после проверки сервером.
     </div>
 
-    <main class="main">
-      <!-- Условия -->
-      <section class="card" id="conditionsCard">
-        <h2>Условия участия</h2>
-        <div class="conditions" id="conditionsText">Загрузите страницу при активном сервере, чтобы увидеть условия.</div>
-        <div class="actions">
-          <a class="btn btn-primary" id="channelBtn" href="#" target="_blank" rel="noopener">Перейти в канал</a>
-          <a class="btn" id="groupBtn" href="#" target="_blank" rel="noopener">Вступить в группу</a>
+    <!-- ===== 01 / КАК УЧАСТВОВАТЬ ===== -->
+    <section class="section" id="conditionsCard">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">01 / PARTICIPATION</span>
+          <h2>Как участвовать<span class="accent">?</span></h2>
         </div>
-      </section>
+        <p class="section-sub">Все условия должны быть выполнены<br>до подтверждения участия.</p>
+      </div>
 
-      <!-- Проверка участия -->
-      <section class="card" id="checkCard">
-        <h2>Проверка участия</h2>
-        <p class="muted">
-          Войдите через Telegram, подпишитесь на канал, вступите в группу розыгрыша
-          и вернитесь сюда — нажмите «Проверить участие».
-        </p>
-        <div class="login-area" id="loginArea">
-          <!-- Сюда динамически добавляется кнопка Telegram Login Widget -->
-          <p class="muted" id="loginHint">Загрузка формы входа...</p>
+      <div class="steps-card reveal">
+        <div class="step-row">
+          <span class="step-index">01</span>
+          <div class="step-content">
+            <h3>Подпишись на канал</h3>
+            <p>Перейди в Beta Message Zone. Если ты уже подписан — условие засчитается при проверке.</p>
+            <div class="conditions" id="conditionsText">Загрузите страницу при активном сервере, чтобы увидеть условия.</div>
+            <a class="text-link" id="channelBtn" href="#" target="_blank" rel="noopener">Открыть канал <span>↗</span></a>
+          </div>
         </div>
-        <div class="actions" id="checkActions" hidden>
-          <button class="btn btn-primary" id="btnCheck">Проверить участие</button>
-          <button class="btn" id="btnResetLogin">Войти другому аккаунту</button>
+        <div class="step-row">
+          <span class="step-index">02</span>
+          <div class="step-content">
+            <h3>Вступи в группу розыгрыша</h3>
+            <p>Перейди в группу, где проходит розыгрыш и объявляются результаты.</p>
+            <a class="text-link" id="groupBtn" href="#" target="_blank" rel="noopener">Открыть группу <span>↗</span></a>
+          </div>
         </div>
-        <div class="result" id="resultBox" hidden>
-          <div class="result-status" id="resultStatus"></div>
-          <div class="result-message" id="resultMessage"></div>
-          <div class="result-time" id="resultTime"></div>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Публичный список участников -->
-      <section class="card">
-        <h2>Участники розыгрыша</h2>
-        <p class="muted" id="listNote">Список обновляется после подтверждённых проверок.</p>
+    <!-- ===== 02 / ПРОВЕРКА УЧАСТИЯ ===== -->
+    <section class="section" id="checkCard">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">02 / VERIFY</span>
+          <h2>Проверь своё<br>участие<span class="accent">.</span></h2>
+        </div>
+        <div class="participant-count"><strong id="statsCount">—</strong><span>участников</span></div>
+      </div>
+
+      <div class="verify-layout reveal">
+        <aside class="register-card">
+          <p class="muted">Войди через Telegram, чтобы Trackify мог проверить условия и закрепить участие за твоим аккаунтом.</p>
+          <div class="login-area" id="loginArea">
+            <!-- Сюда динамически добавляется кнопка Telegram Login Widget -->
+            <p class="muted" id="loginHint">Загрузка формы входа...</p>
+          </div>
+          <div class="actions" id="checkActions" hidden>
+            <button class="btn btn-primary" id="btnCheck">Проверить участие <span>→</span></button>
+            <button class="btn btn-ghost" id="btnResetLogin">Войти другому аккаунту</button>
+          </div>
+          <div class="privacy-note"><span class="lock">▣</span> Telegram ID не публикуется. Один аккаунт — одна регистрация.</div>
+        </aside>
+
+        <div class="result-card">
+          <div class="result" id="resultBox" hidden>
+            <div class="result-status" id="resultStatus"></div>
+            <div class="result-message" id="resultMessage"></div>
+            <div class="result-time" id="resultTime"></div>
+          </div>
+          <div class="result-placeholder" id="resultPlaceholder">
+            <div class="ph-icon">◎</div>
+            <p>Твой статус появится здесь после проверки.<br>Статусы проверяются сервером через Telegram API — вручную ничего подтверждать не нужно.</p>
+            <div class="hero-stats">
+              <div class="stat">
+                <span class="stat-number" id="statsActive">—</span>
+                <span class="stat-label">подтверждено участия</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 03 / УЧАСТНИКИ ===== -->
+    <section class="section">
+      <div class="section-heading reveal">
+        <div>
+          <span class="section-kicker">03 / COMMUNITY</span>
+          <h2>Участники<span class="accent">.</span></h2>
+        </div>
+        <p class="section-sub" id="listNote">Список обновляется после подтверждённых проверок.</p>
+      </div>
+
+      <div class="participants-panel reveal">
+        <div class="participants-header"><span>УЧАСТНИК</span><span>СТАТУС</span></div>
         <div class="participants" id="participantsList">
           <div class="empty">Загрузка списка...</div>
         </div>
         <div class="list-footer">
-          <button class="btn" id="btnMore" hidden>Показать ещё</button>
+          <button class="btn btn-ghost" id="btnMore" hidden>Показать ещё</button>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
 
-    <footer class="footer">
-      <span>Trackify · Telegram Community Tracker</span>
-      <span class="footer-dot">·</span>
-      <span>Статусы проверяются сервером через Telegram API</span>
-    </footer>
-  </div>
+  <footer class="footer">
+    <a class="brand footer-brand" href="#"><span class="brand-mark">T</span><span>TRACKIFY<span class="brand-dot">.</span></span></a>
+    <span class="footer-note">Статусы проверяются сервером через Telegram API</span>
+    <span class="footer-note">© 2026 TRACKIFY</span>
+  </footer>
 
   <script src="app.js"></script>
 </body>
