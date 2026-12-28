@@ -215,10 +215,7 @@
       $("statsActive").textContent = "—";
       return;
     }
-    // Заголовок сайта берём из конфига сервера, если он задан.
-    if (config.giveaway_title) {
-      $("giveawayTitle").textContent = config.giveaway_title;
-    }
+    // Заголовок сайта оставлен в стиле (статичный H1); условия берём из конфига.
     $("conditionsText").textContent =
       config.giveaway_conditions || "Условия участия не заданы.";
     const channelBtn = $("channelBtn");
