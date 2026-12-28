@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Розыгрыш Beta Message Zone — регистрация участников через Trackify">
+  <title>Розыгрыш — Trackify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-brand">TRACKIFY</div>
+      <h1 class="hero-title" id="giveawayTitle">Розыгрыш</h1>
+      <p class="hero-sub">Telegram Community Tracker · регистрация участников розыгрыша</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" id="statsCount">—</span>
+          <span class="stat-label">зарегистрировано участников</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="statsActive">—</span>
+          <span class="stat-label">подтверждено участия</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Баннер недоступности сервера -->
+    <div class="banner banner-warn" id="offlineBanner" hidden>
+      Сервер проверки временно недоступен. Проверка участия сейчас не работает —
+      вы можете сохранить заявку, она будет отправлена автоматически после восстановления связи.
+      Заявка не считается подтверждённой регистрацией.
+    </div>
+
+    <!-- Баннер сохранённой (неотправленной) заявки -->
+    <div class="banner banner-info" id="pendingBanner" hidden>
+      Ваша заявка сохранена в браузере и будет отправлена, как только появится связь с сервером.
+      Регистрация подтвердится только после проверки сервером.
+    </div>
+
+    <main class="main">
+      <!-- Условия -->
+      <section class="card" id="conditionsCard">
+        <h2>Условия участия</h2>
+        <div class="conditions" id="conditionsText">Загрузите страницу при активном сервере, чтобы увидеть условия.</div>
+        <div class="actions">
+          <a class="btn btn-primary" id="channelBtn" href="#" target="_blank" rel="noopener">Перейти в канал</a>
+          <a class="btn" id="groupBtn" href="#" target="_blank" rel="noopener">Вступить в группу</a>
+        </div>
+      </section>
+
+      <!-- Проверка участия -->
+      <section class="card" id="checkCard">
+        <h2>Проверка участия</h2>
+        <p class="muted">
+          Войдите через Telegram, подпишитесь на канал, вступите в группу розыгрыша
+          и вернитесь сюда — нажмите «Проверить участие».
+        </p>
+        <div class="login-area" id="loginArea">
+          <!-- Сюда динамически добавляется кнопка Telegram Login Widget -->
+          <p class="muted" id="loginHint">Загрузка формы входа...</p>
+        </div>
+        <div class="actions" id="checkActions" hidden>
+          <button class="btn btn-primary" id="btnCheck">Проверить участие</button>
+          <button class="btn" id="btnResetLogin">Войти другому аккаунту</button>
+        </div>
+        <div class="result" id="resultBox" hidden>
+          <div class="result-status" id="resultStatus"></div>
+          <div class="result-message" id="resultMessage"></div>
+          <div class="result-time" id="resultTime"></div>
+        </div>
+      </section>
+
+      <!-- Публичный список участников -->
+      <section class="card">
+        <h2>Участники розыгрыша</h2>
+        <p class="muted" id="listNote">Список обновляется после подтверждённых проверок.</p>
+        <div class="participants" id="participantsList">
+          <div class="empty">Загрузка списка...</div>
+        </div>
+        <div class="list-footer">
+          <button class="btn" id="btnMore" hidden>Показать ещё</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Trackify · Telegram Community Tracker</span>
+      <span class="footer-dot">·</span>
+      <span>Статусы проверяются сервером через Telegram API</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
