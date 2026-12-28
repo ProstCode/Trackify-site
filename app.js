@@ -25,6 +25,10 @@
   const RETRY_INTERVAL_MS = 30000;
   const PAGE_SIZE = 50;
 
+  // Даты розыгрыша (UTC+6): старт 28.12.2026 23:00, финиш 29.12.2026 22:00.
+  const GIVEAWAY_START = new Date("2026-12-28T23:00:00+06:00").getTime();
+  const GIVEAWAY_END = new Date("2026-12-29T22:00:00+06:00").getTime();
+
   const LS = {
     CONFIG: "trackify.config",
     PARTICIPANTS: "trackify.participants",
@@ -121,6 +125,61 @@
     $("offlineBanner").hidden = !visible;
   }
 
+  // ---------- Таймер розыгрыша ----------
+  function updateTimer() {
+    const now = Date.now();
+    let remaining = 0;
+    let status = "";
+    let heading = "ДО ОКОНЧАНИЯ РОЗЫГРЫША";
+    if (now < GIVEAWAY_START) {
+      remaining = GIVEAWAY_START - now;
+      status = "СКОРО СТАРТ";
+      heading = "ДО НАЧАЛА РОЗЫГРЫША";
+    } else if (now < GIVEAWAY_END) {
+      remaining = GIVEAWAY_END - now;
+      status = "РОЗЫГРЫШ ИДЁТ";
+    } else {
+      status = "ЗАВЕРШЁН";
+      heading = "РОЗЫГРЫШ ЗАВЕРШЁН";
+    }
+    const total = Math.max(0, Math.floor(remaining / 1000));
+    $("days").textContent = String(Math.floor(total / 86400)).padStart(2, "0");
+    $("hours").textContent = String(
+      Math.floor((total % 86400) / 3600),
+    ).padStart(2, "0");
+    $("minutes").textContent = String(Math.floor((total % 3600) / 60)).padStart(
+      2,
+      "0",
+    );
+    $("seconds").textContent = String(total % 60).padStart(2, "0");
+    $("timerStatus").textContent = status;
+    $("timerHeading").textContent = heading;
+    const timerStatus = $("timerStatus");
+    if (status === "РОЗЫГРЫШ ИДЁТ") timerStatus.classList.add("live");
+    else timerStatus.classList.remove("live");
+  }
+
+  // ---------- Анимации появления ----------
+  function initReveal() {
+    const nodes = document.querySelectorAll(".reveal");
+    if (!("IntersectionObserver" in window)) {
+      nodes.forEach((n) => n.classList.add("visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    nodes.forEach((n) => observer.observe(n));
+  }
+
   // ---------- Конфигурация ----------
   async function loadConfig() {
     try {
@@ -146,7 +205,8 @@
 
   function renderConfig(config, stale) {
     if (!config) {
-      $("giveawayTitle").textContent = "Розыгрыш";
+      $("giveawayTitle").innerHTML =
+        'ТВОЙ ШАНС<br><span class="accent">ВЫИГРАТЬ.</span>';
       $("conditionsText").textContent =
         "Сервер недоступен. Как только связь восстановится, здесь появятся условия розыгрыша.";
       $("loginHint").textContent =
@@ -155,7 +215,10 @@
       $("statsActive").textContent = "—";
       return;
     }
-    $("giveawayTitle").textContent = config.giveaway_title || "Розыгрыш";
+    // Заголовок сайта берём из конфига сервера, если он задан.
+    if (config.giveaway_title) {
+      $("giveawayTitle").textContent = config.giveaway_title;
+    }
     $("conditionsText").textContent =
       config.giveaway_conditions || "Условия участия не заданы.";
     const channelBtn = $("channelBtn");
@@ -302,6 +365,7 @@
   function renderResult(data) {
     const resultBox = $("resultBox");
     resultBox.hidden = false;
+    $("resultPlaceholder").hidden = true;
     const status = data.status || "pending";
     const kindMap = {
       active: "ok",
@@ -417,6 +481,10 @@
   }
 
   function bindEvents() {
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    initReveal();
+
     $("btnCheck").addEventListener("click", () => {
       const login = lsGet(LS.LOGIN, null);
       if (!login) {
