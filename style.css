@@ -44,6 +44,46 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Фоновые плавающие орбы для глубины */
+.ambient {
+  position: fixed;
+  pointer-events: none;
+  filter: blur(120px);
+  opacity: 0.06;
+  border-radius: 50%;
+  z-index: 0;
+  animation: float 20s ease-in-out infinite;
+}
+.ambient-one {
+  width: 500px;
+  height: 500px;
+  background: #ffffff;
+  top: 10%;
+  left: -15%;
+  animation-delay: 0s;
+}
+.ambient-two {
+  width: 400px;
+  height: 400px;
+  background: #888888;
+  top: 60%;
+  right: -10%;
+  animation-delay: -7s;
+}
+.ambient-three {
+  width: 350px;
+  height: 350px;
+  background: #ffffff;
+  bottom: 10%;
+  left: 30%;
+  animation-delay: -14s;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
 main, .topbar, .footer, .banner {
   position: relative;
   z-index: 1;
